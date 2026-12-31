@@ -3,17 +3,17 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.client.shoppingportal.LoginTest">
+      <class name="com.client.shoppingportal.RegistrationTest">
         <methods>
-          <include name="login"/>
-          <include name="bmConfigM"/>
-          <include name="amConfigM"/>
-          <include name="bcConfigM"/>
-          <include name="bsConfigM"/>
-          <include name="acConfigM"/>
           <include name="asConfigM"/>
+          <include name="acConfigM"/>
+          <include name="bmConfigM"/>
+          <include name="registerOrLoginUser"/>
+          <include name="bsConfigM"/>
+          <include name="bcConfigM"/>
+          <include name="amConfigM"/>
         </methods>
-      </class> <!-- com.client.shoppingportal.LoginTest -->
+      </class> <!-- com.client.shoppingportal.RegistrationTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

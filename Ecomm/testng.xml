@@ -9,6 +9,8 @@
     <classes>
       <class name="com.client.shoppingportal.LoginTest"/>
       <class name="com.client.shoppingportal.HomeTest"/>
+      <class name="com.client.shoppingportal.ElectronicsTest"/>
+      <class name="com.client.shoppingportal.RegistrationTest"/>
     </classes>
  
  </test>	

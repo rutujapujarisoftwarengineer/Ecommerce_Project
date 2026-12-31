@@ -16,111 +16,72 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+import org.testng.xml.XmlTest;
 
 import com.ShoppingApp.ObjectRepository.Homepage;
 import com.ShoppingApp.ObjectRepository.LoginPage;
+import com.ShoppingApp.ObjectRepository.LogoutPage;
 
 public class BaseClass {
 
-    public WebDriver driver;
-    public static WebDriver sdriver;
+	public WebDriver driver;
+	public static WebDriver sdriver;
+//	public Homepage hp;
+	public WebDriverUtility webUtil=new WebDriverUtility();
+	FileUtility fu=new FileUtility();
+	
+@BeforeSuite(alwaysRun = true)
+public void bsConfigM()
+{
+	System.out.println("before suite");
+	System.out.println("databse connected");
+}
+@AfterSuite(alwaysRun = true)
+public void asConfigM()
+{
+	System.out.println("after suite");
+	System.out.println("database close");
+}
+@BeforeClass(alwaysRun = true)
+public void bcConfigM(XmlTest test)
+{
+	System.out.println("before class");
+	System.out.println("launch browser");
+	String browser=System.getProperty("browser");
+	System.out.println(browser);
+	if(browser.equals("chrome")) {
+		driver=new ChromeDriver();
+	}else if(browser.equals("edge")) {
+		driver=new EdgeDriver();
+	}else {
+		driver = new FirefoxDriver();
+	}
+	sdriver=driver;
+	webUtil.maximizeWindow(driver);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+	driver.get(fu.getDataFromProperty("url"));
+}
+@AfterClass(alwaysRun = true)
+public void acConfigM()
+{
+	System.out.println("after class");
+	driver.quit();
+	System.out.println("close browser");
+}
+@BeforeMethod(alwaysRun = true)
+public void bmConfigM()
+{
+	System.out.println("before method");
+	//	hp=new Homepage(driver);
+	System.out.println("login to app");
+}
+@AfterMethod(alwaysRun = true)
+public void amConfigM() {
+    System.out.println("after method");
 
-    public Homepage hp;
+   LogoutPage logout = new LogoutPage(driver);
+    logout.logoutFromApp();
 
-    public WebDriverUtility webUtil = new WebDriverUtility();
-    FileUtility fu = new FileUtility();
-
-    @BeforeSuite(alwaysRun = true)
-    public void bsConfigM() {
-        System.out.println("before suite");
-        System.out.println("database connected");
-    }
-
-    
-    @BeforeClass(alwaysRun = true)
-    @Parameters("browser")
-    public void bcConfigM(@Optional("chrome")String browser) {
-
-        System.out.println("before class");
-
-        if (browser == null) {
-            throw new RuntimeException("Browser parameter is null");
-        }
-
-        if (browser.equalsIgnoreCase("chrome")) {
-            driver = new ChromeDriver();
-        }
-        else if (browser.equalsIgnoreCase("edge")) {
-            driver = new EdgeDriver();
-        }
-        else if (browser.equalsIgnoreCase("firefox")) {
-            driver = new FirefoxDriver();
-        }
-        else {
-            throw new RuntimeException("Invalid browser: " + browser);
-        }
-
-        sdriver = driver;
-
-        webUtil.maximizeWindow(driver);
-
-        driver.manage().timeouts()
-              .implicitlyWait(Duration.ofSeconds(20));
-
-        driver.get(fu.getDataFromProperty("url"));
-
-        System.out.println("Browser launched successfully");
-    }
-
-    @BeforeMethod(alwaysRun = true)
-    public void bmConfigM() {
-
-        System.out.println("before method");
-
-        LoginPage lp = new LoginPage(driver);
-
-        Actions act = new Actions(driver);
-		
-		WebElement loginL = lp.getLoginLink();
-		act.moveToElement(loginL).click().perform();
-
-        hp = new Homepage(driver);
-
-        System.out.println("login to app");
-    }
-
-    @AfterMethod(alwaysRun = true)
-    public void amConfigM() {
-
-        System.out.println("after method");
-
-		/*
-		 * if (hp != null && driver != null) {
-		 * 
-		 * hp.getusermenu().click(); hp.getLogoutBtn().click();
-		 * 
-		 * System.out.println("logout from app"); }
-		 */
-    }
-
-    @AfterClass(alwaysRun = true)
-    public void acConfigM() {
-
-        System.out.println("after class");
-
-        if (driver != null) {
-            driver.quit();
-            driver = null;
-            sdriver = null;
-
-            System.out.println("close browser");
-        }
-    }
-
-    @AfterSuite(alwaysRun = true)
-    public void asConfigM() {
-
-        System.out.println("after suite");
-        System.out.println("database close");
-    }
+    System.out.println("logout from app");
+}
 }
