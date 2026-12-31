@@ -1,4 +1,4 @@
-package com.Client.VTiger.genericUtility;
+package com.ShoppingApp.genericUtility;
 
 import java.io.FileInputStream;
 import java.util.Properties;

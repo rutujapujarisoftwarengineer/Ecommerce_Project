@@ -1,4 +1,4 @@
-package com.clientName.VTiger.ObjectRepository;
+package com.ShoppingApp.ObjectRepository;
 
 
 import org.openqa.selenium.WebDriver;

@@ -1,4 +1,4 @@
-package com.Client.VTiger.genericUtility;
+package com.ShoppingApp.genericUtility;
 
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;

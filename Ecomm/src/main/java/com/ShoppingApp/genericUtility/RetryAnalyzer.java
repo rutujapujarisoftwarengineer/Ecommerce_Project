@@ -1,4 +1,4 @@
-package com.Client.VTiger.genericUtility;
+package com.ShoppingApp.genericUtility;
 
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;

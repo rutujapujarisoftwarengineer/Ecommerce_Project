@@ -1,11 +1,11 @@
-package com.clientName.VTiger.ObjectRepository;
+package com.ShoppingApp.ObjectRepository;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-import com.Client.VTiger.genericUtility.FileUtility;
+import com.ShoppingApp.genericUtility.FileUtility;
 
 public class LoginPage 
 {
@@ -14,21 +14,27 @@ public class LoginPage
 		PageFactory.initElements(driver, this);
 	}
 	
-	@FindBy(name = "user_name")
-	private WebElement usernameTF;
-	public WebElement getUsernameTF()
-	{
-		return usernameTF;
+	@FindBy(linkText = "Login")
+	private WebElement loginLink;
+	public WebElement getLoginLink() {
+		return loginLink;
 	}
 	
-	@FindBy(name = "user_password")
+	@FindBy(name = "email")
+	private WebElement emailTF;
+	public WebElement getemailTF()
+	{
+		return emailTF;
+	}
+	
+	@FindBy(id="exampleInputPassword1")
 	private WebElement passwordTF;
 	public WebElement getPasswordTF()
 	{
 		return passwordTF;
 	}
 	
-	@FindBy(id = "submitButton")
+	@FindBy(name="login")
 	private WebElement loginBtn;
 	public WebElement getLoginBtn()
 	{
@@ -37,7 +43,7 @@ public class LoginPage
 	
 	public void loginToApp() {
 		FileUtility fu=new FileUtility();
-		usernameTF.sendKeys(fu.getDataFromProperty("username"));
+		emailTF.sendKeys(fu.getDataFromProperty("email"));
 		passwordTF.sendKeys(fu.getDataFromProperty("password"));
 		loginBtn.click();
 	}
